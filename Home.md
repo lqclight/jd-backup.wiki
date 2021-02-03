@@ -1,1 +1,0 @@
-https://github.com/RikudouPatrickstar/jd-base.wiki.git
