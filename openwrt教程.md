@@ -11,21 +11,26 @@
 其他还有若干功能，查看 本文件 注释即可看到。
 
 export_sharecodes.sh
+
 从已经产生的日志中导出互助码，注意：是已经产生的日志。
 
 rm_log.sh
+
 自动按设定天数（config.sh中设置的）删除旧日志。
 
 jd.sh
+
 自动按crontab.list设定的时间去跑各个薅羊毛脚本，需要后本脚本后面提供js脚本名称。
 
 准备环境
+
 debian/ubuntu/armbian/OpenMediaVault，以及其他debian系：
 
 apt update && apt install -y git wget curl nodejs npm perl moreutils
 CentOS/RedHat/Fedora等红帽系
 
 yum update && yum install git wget curl perl moreutils
+
 如果安装源中有nodejs和npm，也安装好，否则请访问 Node.js官网 或者 nodesource@github 查看如何安装。
 
 OpenWrt，
@@ -35,6 +40,7 @@ OpenWrt，
 如果某个软件包已集成在固件中，则可跳过安装。如果你会编译，可以把下面这些包直接编译在固件中。
 
 opkg update && opkg install git git-http wget curl node node-npm perl moreutils
+
 声明：OpenWrt环境千差万别，不保证一定可用，需要根据自己的环境来配置，如果OpenWrt安装了Docker，也可以使用Docker的方法。Rom小于256M就不要安装了，你空间不够。
 
 报错了就自己解决报错问题，报错了你还闭着眼睛只管复制粘贴，连基本英文都看不懂？看不懂就别薅羊毛了。
@@ -53,6 +59,7 @@ opkg update && opkg install git git-http wget curl node node-npm perl moreutils
 如需以后从Github更新我的和lxk0301大佬的脚本：
 
 cd /home/myid && git clone -b v3 https://github.com/EvineDeng/jd-base jd
+
 如需以后从Gitee更新我的和lxk0301大佬的脚本：
 
 cd /home/myid && git clone -b v3 https://gitee.com/evine/jd-base jd
@@ -64,15 +71,19 @@ cd /home/myid/jd
 mkdir config
 
 # 复制仓库下sample/config.sh.sample到config目录中，并命名为config.sh
+
 cp sample/config.sh.sample config/config.sh
 
 # 复制仓库下sample/computer.list.sample到config目录中，并命名为crontab.list
+
 cp sample/computer.list.sample config/crontab.list
 
 # 如果本地用户名不是myid，而是 linuxuser 可以使用下面命令批量替换 crontab.list 中的路径
+
 cat sample/computer.list.sample |  sed  's/myid/linuxuser/g' > ./config/crontab.list 
 
 # 然后编辑这两个文件
+
 可以通过控制面板编辑，详见 控制面板使用教程 ，也可以自行通过SFTP工具连接编辑。
 
 其中config.sh是配置文件，crontab.list是定时任务清单，如何编辑请查看两个文件内的注释，请务必仔细阅读！请务必仔细阅读！请务必仔细阅读！
@@ -80,28 +91,35 @@ cat sample/computer.list.sample |  sed  's/myid/linuxuser/g' > ./config/crontab.
 关于crontab.list，这里说明一下，除了那些本来就会准时运行的脚本外，如果还有一些脚本你不想随机延迟，要么在config.sh中RandomDelay不要赋值(所有任务都将不延迟执行)，要么参考下文 如何手动运行脚本 部分，在crontab.list中不想被随机延迟运行的任务后面，添加上 now，比如：
 
 20 * * * * bash /home/myid/jd/jd.sh jd_dreamFactory now
+
 初始化
 
 在首次编辑好config.sh和crontab.list后，请务必手动运行一次git_pull.sh，不仅是为检查错误，也是为了运行一次npm install用以安装js指定的依赖。
 
 bash git_pull.sh
+
 针对首次运行git_pull.sh，出现类似以下字样才表示npm install运行成功：
 
 audited 205 packages in 3.784s
 
 11 packages are looking for funding
+
 run `npm fund` for details
 
 found 0 vulnerabilities
+
 如果npm install失败，请尝试手动运行，可按如下操作，如果失败，可运行多次：
 
 cd /home/myid/jd/scripts
 
 # 如果只安装了npm
+
 npm install || npm install --registry=https://registry.npm.taobao.org
 
 # 如果安装了yarn
+
 yarn install
+
 添加定时任务
 
 请注意：以下命令会完整覆盖你当前用户的crontab清单，请务必先按照crontab.list中的注释操作后再执行下面的命令！！！
@@ -111,12 +129,15 @@ yarn install
 请注意：以下命令会完整覆盖你当前用户的crontab清单，请务必先按照crontab.list中的注释操作后再执行下面的命令！！！
 
 cd /home/myid/jd
+
 crontab config/crontab.list
+
 如果以后你还要增加其他定时任务，也请加在这个文件中以后，再运行上述命令。如果不添加在这个文件中，那么脚本会以crontab.list中的清单覆盖掉你通过其他方式添加的定时任务。
 
 部署完成。
 
 如何更新配置文件
+
 config.sh和crontab.list两个文件都一样，在任何时候改完保存好就行，其他啥也不用干，改完以后，新的任务就以新配置运行了。其中config.sh改完立即生效，crontab.list会在下一次任何定时薅羊毛任务启动时更新。
 
 如需要在线比对编辑，请参考：控制面板使用教程
