@@ -10,15 +10,15 @@
 
 其他还有若干功能，查看 本文件 注释即可看到。
 
-export_sharecodes.sh
+###export_sharecodes.sh
 
 从已经产生的日志中导出互助码，注意：是已经产生的日志。
 
-rm_log.sh
+###rm_log.sh
 
 自动按设定天数（config.sh中设置的）删除旧日志。
 
-jd.sh
+###jd.sh
 
 自动按crontab.list设定的时间去跑各个薅羊毛脚本，需要后本脚本后面提供js脚本名称。
 
@@ -26,7 +26,7 @@ jd.sh
 
 debian/ubuntu/armbian/OpenMediaVault，以及其他debian系：
 
-apt update && apt install -y git wget curl nodejs npm perl moreutils
+'''apt update && apt install -y git wget curl nodejs npm perl moreutils'''
 CentOS/RedHat/Fedora等红帽系
 
 yum update && yum install git wget curl perl moreutils
